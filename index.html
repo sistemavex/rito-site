@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Rito Estúdio Criativo: canecas, camisetas, ecobags e kits de brindes personalizados.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rito Estúdio Criativo</title>
+<meta name="claude:search" content="Site institucional de um estúdio criativo de produtos personalizados: canecas, camisetas, ecobags e kits de brindes. Tem um hero com partículas animadas que seguem o cursor, um simulador onde se digita um texto e se vê aplicado na caneca, camiseta ou ecobag, etapas de como funciona e um formulário que monta a mensagem de orçamento. Visual branco, preto e laranja, tipografia larga e pesada, no estilo de portfólio de estúdio.">
+<link rel="icon" href="rito-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Caveat:wght@700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--soft:light-dark(#f4f2ee,#1c1a18);--ink:light-dark(#121212,#f3efe8);--mute:light-dark(#77736c,#9c978f);--line:light-dark(#e4e0d8,#2e2b27);--or:#ef5b0c;--orInk:light-dark(#c94a06,#ff7a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,5vw,64px)}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 24px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px "Archivo",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:var(--or);border-color:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.js .rv:not(.in){opacity:0;transform:translateY(34px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px/1 "Archivo",system-ui,sans-serif;font-stretch:125%;letter-spacing:-.01em}
+.brand img{width:44px;height:38px;object-fit:cover;border-radius:10px;background:#fff}
+nav ul{display:flex;gap:clamp(12px,2.6vw,36px);list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:600;position:relative;padding:12px 0}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#topo"><img src="rito-mark.webp" alt="">RITO</a>
+  <ul><li><a href="#produtos">Produtos</a></li><li><a href="#crie">Crie a sua</a></li><li><a href="#como">Como funciona</a></li><li><a href="#contato">Contato</a></li></ul>
+  <a class="btn" href="#contato" style="min-height:44px;padding:0 18px">Orçamento</a>
+</div></nav>
+
+<style>
+#topo{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;pointer-events:none}
+.hero a,.hero button,.sticker{pointer-events:auto}
+.hero h1{font-size:clamp(40px,5.8vw,84px);line-height:.98}
+.rot{display:inline-grid;vertical-align:bottom}
+.rot span{grid-area:1/1;position:relative;transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1);opacity:0;transform:translateY(60%) rotate(4deg)}
+.rot span.on{opacity:1;transform:none;transition-delay:.25s}.rot span.off{opacity:0;transform:translateY(-60%) rotate(-4deg)}
+.rot span::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.12em;background:var(--or);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .7s .25s}
+.rot span.on::after{transform:scaleX(1)}
+.lead{max-width:34em;margin:28px 0 34px;font-size:clamp(16px,1.4vw,19px);color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.sticker{justify-self:center;width:min(100%,460px);aspect-ratio:1;border-radius:36px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);display:grid;place-items:center;transform-style:preserve-3d;transition:transform .2s ease-out;position:relative}
+.sticker img{width:86%;transform:translateZ(40px)}
+.hint{margin-top:22px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.sticker{width:min(78%,340px);order:-1;margin-top:8px}}
+.marq{position:relative;z-index:1;margin-top:clamp(32px,6vh,72px);background:var(--ink);color:var(--bg);overflow:hidden;transform:rotate(-1.6deg) scale(1.03)}
+.marq div{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marq span{font:800 clamp(20px,2.6vw,32px)/1 "Archivo",system-ui,sans-serif;font-stretch:125%;padding:18px 0;white-space:nowrap}
+.marq i{display:inline-block;width:.55em;height:.55em;background:var(--or);margin:0 .8em;border-radius:50%;vertical-align:.12em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<header id="topo">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <h1>Sua ideia,<br>estampada em<br><span class="rot" id="rot"><span class="on">canecas.</span><span>camisetas.</span><span>ecobags.</span><span>brindes.</span></span></h1>
+      <p class="lead">A Rito é um estúdio criativo que transforma nomes, marcas, piadas internas e datas importantes em objetos que as pessoas usam todo dia.</p>
+      <div class="cta"><a class="btn" href="#crie">Criar minha estampa</a><a class="btn ghost" href="#produtos">Ver produtos</a></div>
+      <p class="hint">Mexa o cursor pelo fundo — e clique para espalhar a tinta.</p>
+    </div>
+    <div class="sticker" id="sticker"><img src="rito-mark.webp" alt="Mascote da Rito: buldogue francês sobre a letra R laranja"></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+</header>
+
+<style>
+#produtos{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,100px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:30em;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{position:relative;background:var(--soft);border-radius:28px;padding:16px 16px 24px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px)}
+.card .pill{position:absolute;top:16px;left:16px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.card svg{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover svg{transform:scale(1.07) rotate(-3deg)}
+.card h3{font-size:24px;margin:6px 8px 6px}.card p{margin:0 8px;color:var(--mute);font-size:15px}
+.card .blob{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--or);opacity:.14;top:14%;left:15%;transition:transform .7s}
+.card:hover .blob{transform:scale(1.25)}
+</style>
+<section id="produtos"><div class="wrap">
+  <div class="head rv"><h2>O que a gente<br>personaliza</h2><p>Peça única para presentear ou lote para empresa e evento: a arte é pensada para o objeto, não só colada nele.</p></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+#crie{background:var(--ink);color:var(--bg);padding:clamp(70px,10vw,130px) 0;border-radius:40px 40px 0 0}
+#crie .head p{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stage{position:relative;background:#f4f2ee;border-radius:32px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+#prev{width:86%}.stage svg{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage.pop svg{animation:pop .5s}
+@keyframes pop{40%{transform:scale(.94) rotate(-2deg)}}
+.stage small{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#8a857c;font-size:13px}
+.ctl{display:grid;gap:22px}
+.ctl label,.ctl .lb{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,var(--ink));background:transparent;color:var(--bg);font:600 15px "Archivo",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 30%,var(--ink));cursor:pointer;transition:transform .2s}
+.sw button[aria-pressed=true]{outline:3px solid var(--or);outline-offset:3px;transform:scale(1.08)}
+#txt{width:100%;min-height:52px;font:600 18px "Archivo",system-ui,sans-serif;padding:0 16px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,var(--ink));background:transparent;color:var(--bg)}
+@media(max-width:820px){.studio{grid-template-columns:1fr}}
+</style>
+<section id="crie"><div class="wrap">
+  <div class="head rv"><h2>Crie a sua<br>antes de pedir</h2><p>Escolha a peça, escreva o texto e teste cores. É um rascunho rápido — a arte final é feita pela equipe da Rito.</p></div>
+  <div class="studio">
+    <div class="stage rv" id="stage"><div id="prev"></div><small>Prévia ilustrativa</small></div>
+    <div class="ctl rv">
+      <div><span class="lb">Peça</span><div class="seg" id="sP"></div></div>
+      <div><label for="txt">Texto da estampa</label><input id="txt" maxlength="28" value="Café primeiro" autocomplete="off"></div>
+      <div><span class="lb">Estilo</span><div class="seg" id="sF"></div></div>
+      <div><span class="lb">Cor da peça</span><div class="sw" id="sC"></div></div>
+      <div><span class="lb">Cor da estampa</span><div class="sw" id="sI"></div></div>
+      <div><span class="lb">Mascote</span><div class="seg" id="sM"></div></div>
+      <div><button class="btn" id="usar" style="background:var(--or);border-color:var(--or);color:#fff">Pedir orçamento com essa ideia</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#manifesto{padding:clamp(90px,14vw,180px) 0;text-align:center}
+#manifesto p{font:800 clamp(40px,7.4vw,104px)/1.06 "Archivo",system-ui,sans-serif;font-stretch:125%;letter-spacing:-.025em}
+#manifesto b{font-weight:inherit;color:color-mix(in srgb,var(--ink) 18%,var(--bg));transition:color .4s}
+#manifesto b.lit{color:var(--ink)}#manifesto b.lit em{color:var(--or)}
+#manifesto em{font-style:normal;transition:color .4s}
+</style>
+<section id="manifesto"><div class="wrap"><p id="man"><b>Imaginar<em>.</em></b> <b>Desenhar<em>.</em></b><br><b>Estampar<em>.</em></b> <b>Entregar<em>.</em></b></p></div></section>
+
+<style>
+#como{padding:0 0 clamp(80px,12vw,150px)}
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.how>div:first-child p{color:var(--mute);margin-top:24px;max-width:26em}
+.steps{position:relative;list-style:none;margin:0;padding:0 0 0 42px}
+.steps::before,.steps i.fill{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.steps i.fill{background:var(--or);transform-origin:top;transform:scaleY(0)}
+.steps li{position:relative;padding:0 0 44px}
+.steps li:last-child{padding:0}
+.steps li::before{content:"";position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .4s,border-color .4s,transform .4s}
+.steps li.lit::before{background:var(--or);border-color:var(--or);transform:scale(1.25)}
+.steps h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}.steps p{color:var(--mute);max-width:32em}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+</style>
+<section id="como"><div class="wrap how">
+  <div class="rv"><h2>Como<br>funciona</h2><p>Do primeiro “quero algo assim” até a peça na mão, você acompanha cada etapa e aprova a arte antes de qualquer impressão.</p></div>
+  <ol class="steps" id="steps"><i class="fill" id="fill"></i></ol>
+</div></section>
+
+<style>
+#quem{background:var(--soft);padding:clamp(70px,10vw,130px) 0}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.who article{background:var(--bg);border-radius:26px;padding:28px 24px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;transition:background .35s,color .35s,transform .35s}
+.who article:hover{background:var(--or);color:#fff;transform:rotate(-1.2deg)}
+.who h3{font-size:26px}.who p{font-size:15px;opacity:.8}
+.who ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.who li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px;border:1.5px solid currentColor;opacity:.85}
+</style>
+<section id="quem"><div class="wrap">
+  <div class="head rv"><h2>Para quem<br>a gente cria</h2><p>Mesma atenção para uma caneca de presente e para 300 kits de boas-vindas.</p></div>
+  <div class="who" id="who"></div>
+</div></section>
+
+<style>
+#contato{padding:clamp(80px,12vw,150px) 0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:880px;margin:0 auto}
+form .full{grid-column:1/-1}
+form input,form select,form textarea{width:100%;min-height:54px;padding:14px 18px;font:16px "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:16px}
+form textarea{min-height:150px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--or);outline:none}
+form .btn{justify-self:center;grid-column:1/-1;margin-top:12px}
+#out{display:none;max-width:880px;margin:24px auto 0;background:var(--soft);border-radius:20px;padding:22px;border:1.5px dashed var(--or)}
+#out.show{display:block}#out pre{white-space:pre-wrap;font:15px/1.5 "Archivo",system-ui,sans-serif;margin:10px 0 16px}
+#out .cta{gap:10px}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<section id="contato"><div class="wrap">
+  <div class="head rv" style="justify-content:center;text-align:center"><h2>Bora tirar<br>sua ideia do papel?</h2></div>
+  <form id="form" class="rv" novalidate>
+    <input id="fNome" placeholder="Seu nome" required aria-label="Seu nome">
+    <input id="fCont" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail">
+    <select id="fProd" aria-label="Produto"><option>Canecas</option><option>Camisetas</option><option>Ecobags</option><option>Kits e brindes</option><option>Ainda não sei</option></select>
+    <input id="fQtd" placeholder="Quantidade aproximada" inputmode="numeric" aria-label="Quantidade aproximada">
+    <textarea id="fMsg" class="full" placeholder="Conte a ideia: ocasião, prazo, referência…" aria-label="Mensagem"></textarea>
+    <button class="btn" type="submit">Montar meu pedido</button>
+  </form>
+  <div id="out" aria-live="polite"><strong>Mensagem pronta</strong><pre id="outTxt"></pre><div class="cta"><button class="btn" id="copy" type="button">Copiar mensagem</button><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div><p id="outNote" style="font-size:13px;color:var(--mute);margin-top:12px"></p></div>
+</div></section>
+
+<style>
+footer{background:#111;color:#f3efe8;padding:64px 0 32px;overflow:hidden}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ft img{width:120px;border-radius:20px;background:#fff;padding:10px}
+.ft p{color:#9c978f;font-size:14px}
+.ft .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:600}
+.big{font:900 clamp(90px,24vw,360px)/.8 "Archivo",system-ui,sans-serif;font-stretch:125%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #3a3631;margin-top:48px;white-space:nowrap;user-select:none;transition:color .6s}
+.big:hover{color:var(--or);-webkit-text-stroke-color:var(--or)}
+</style>
+<footer><div class="wrap">
+  <div class="ft"><img src="rito-mark.webp" alt="Rito Estúdio Criativo"><div><div class="links" id="ftLinks"></div><p style="margin-top:10px">Rito Estúdio Criativo · <span id="yr"></span></p></div></div>
+  <div class="big" aria-hidden="true">RITO</div>
+</div></footer>
+
+<script>
+{
+// ====== CONFIGURAÇÃO — preencha com os dados reais da Rito ======
+const CONTATO={whatsapp:'',instagram:'',email:''}; // whatsapp só números com DDI, ex.: '5562999999999'
+// =================================================================
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MARK=document.querySelector('.sticker img').src;
+
+// marquee
+const words=['Canecas','Camisetas','Ecobags','Kits corporativos','Brindes de evento','Presentes','Merch de marca'];
+const row=words.map(w=>`<span>${w}<i></i></span>`).join('');$('#mq').innerHTML=row+row;
+
+// palavra que gira
+{const s=[...document.querySelectorAll('#rot span')];let k=0;if(!RM)setInterval(()=>{s[k].className='off';const p=s[k];setTimeout(()=>p.className='',600);k=(k+1)%s.length;s[k].className='on'},2400)}
+
+// barra de progresso, nav, manifesto, etapas
+const man=[...document.querySelectorAll('#man b')];
+function onScroll(){const h=document.documentElement,y=h.scrollTop,max=h.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${max>0?y/max:0})`;$('#nav').classList.toggle('solid',y>30);
+ const r=$('#man').getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));man.forEach((b,i)=>b.classList.toggle('lit',t>i/man.length));
+ const st=$('#steps').getBoundingClientRect(),f=Math.min(1,Math.max(0,(innerHeight*.6-st.top)/st.height));$('#fill').style.transform=`scaleY(${f})`;
+ document.querySelectorAll('#steps li').forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top<innerHeight*.6));}
+addEventListener('scroll',onScroll,{passive:true});
+
+// revelar ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+
+// ===== desenhos dos produtos (SVG) =====
+const fit=(t,w)=>Math.min(34,w/(Math.max(t.length,3)*.56));
+const FONTS={bold:['"Archivo",sans-serif',900,'125%'],script:['"Caveat",cursive',700,'100%'],serif:['"DM Serif Display",serif',400,'100%']};
+function stamp(o,cx,cy,w){
+ const[f,wt,st]=FONTS[o.font];const t=(o.text||'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+ const fs=fit(o.text||'',w)*(o.font==='script'?1.25:1);let s='';
+ const hasM=o.mascot!=='no',hasT=!!t;
+ if(hasM){const mw=hasT?w*.55:w*.85,my=hasT?cy-mw*.62:cy-mw*.43;s+=`<image href="${MARK}" x="${cx-mw/2}" y="${my}" width="${mw}" height="${mw*.865}" />`}
+ if(hasT)s+=`<text x="${cx}" y="${hasM?cy+w*.22:cy+fs*.35}" text-anchor="middle" font-family='${f}' font-weight="${wt}" font-stretch="${st}" font-size="${fs}" fill="${o.ink}">${t}</text>`;
+ return s}
+const shade=id=>`<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>`;
+let uid=0;
+const DRAW={
+ caneca(o){const g='g'+uid++;return `<svg viewBox="0 0 300 300" role="img" aria-label="Caneca">${shade(g)}<ellipse cx="140" cy="262" rx="88" ry="10" fill="#000" opacity=".12"/><path d="M208 112c44 0 50 92 0 92" fill="none" stroke="${o.col}" stroke-width="18" stroke-linecap="round"/><path d="M208 112c44 0 50 92 0 92" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="18" stroke-linecap="round"/><path d="M70 80h140v166q0 14-14 14H84q-14 0-14-14z" fill="${o.col}" stroke="#000" stroke-opacity=".12"/>${stamp(o,140,172,112)}<path d="M70 80h140v166q0 14-14 14H84q-14 0-14-14z" fill="url(#${g})"/><ellipse cx="140" cy="80" rx="70" ry="11" fill="${o.col}" stroke="#000" stroke-opacity=".15"/><ellipse cx="140" cy="81" rx="62" ry="8" fill="#000" opacity=".22"/></svg>`},
+ camiseta(o){const g='g'+uid++,P='M96 58 L126 46 Q150 66 174 46 L204 58 L252 96 L228 132 L205 118 L205 256 Q150 264 95 256 L95 118 L72 132 L48 96 Z';return `<svg viewBox="0 0 300 300" role="img" aria-label="Camiseta">${shade(g)}<ellipse cx="150" cy="270" rx="80" ry="8" fill="#000" opacity=".1"/><path d="${P}" fill="${o.col}" stroke="#000" stroke-opacity=".14" stroke-linejoin="round"/>${stamp(o,150,150,92)}<path d="${P}" fill="url(#${g})"/><path d="M126 46 Q150 74 174 46" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="5"/><path d="M95 118 L95 140 M205 118 L205 140" stroke="#000" stroke-opacity=".1" stroke-width="2"/></svg>`},
+ ecobag(o){const g='g'+uid++,P='M78 112 L222 112 L232 262 Q150 270 68 262 Z';return `<svg viewBox="0 0 300 300" role="img" aria-label="Ecobag">${shade(g)}<ellipse cx="150" cy="272" rx="84" ry="8" fill="#000" opacity=".1"/><path d="M110 116 C108 40 192 40 190 116" fill="none" stroke="${o.col}" stroke-width="12"/><path d="M110 116 C108 40 192 40 190 116" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="12"/><path d="${P}" fill="${o.col}" stroke="#000" stroke-opacity=".14" stroke-linejoin="round"/>${stamp(o,150,190,118)}<path d="${P}" fill="url(#${g})"/><path d="M78 122 L222 122" stroke="#000" stroke-opacity=".12" stroke-dasharray="4 4"/></svg>`},
+ kit(o){const g='g'+uid++;return `<svg viewBox="0 0 300 300" role="img" aria-label="Kit de brindes">${shade(g)}<ellipse cx="150" cy="266" rx="110" ry="10" fill="#000" opacity=".12"/><path d="M50 130h200v118q0 10-10 10H60q-10 0-10-10z" fill="#c9a77c"/><path d="M50 130h200v118q0 10-10 10H60q-10 0-10-10z" fill="url(#${g})"/><path d="M40 108h220v28H40z" fill="#d8b98f"/><path d="M138 108h24v150h-24z" fill="${o.col}"/><circle cx="150" cy="104" r="16" fill="none" stroke="${o.col}" stroke-width="8"/><rect x="72" y="158" width="58" height="72" rx="6" fill="#fff" opacity=".9"/><image href="${MARK}" x="76" y="170" width="50" height="43"/></svg>`}
+};
+
+// cards de produto
+const PRODS=[['caneca','Canecas','Presentes','Cerâmica, esmaltada ou de chopp: nome, foto, frase ou logo.','#ffffff'],['camiseta','Camisetas','Uniformes','Para equipe, evento, família ou coleção própria.','#121212'],['ecobag','Ecobags','Eventos','Sacolas de algodão e lona que viram vitrine da sua marca.','#e9dfcc'],['kit','Kits e brindes','Empresas','Combinações prontas para boas-vindas, datas e clientes.','#ef5b0c']];
+$('#cards').innerHTML=PRODS.map(([k,n,tag,d,c],i)=>`<article class="card rv" style="transition-delay:${i*80}ms"><span class="pill">${tag}</span><div style="position:relative"><span class="blob"></span>${DRAW[k]({col:c,ink:c==='#121212'?'#ef5b0c':'#121212',text:k==='camiseta'?'RITO':'',font:'bold',mascot:k==='kit'?'no':(k==='camiseta'?'no':'yes')})}</div><h3>${n}</h3><p>${d}</p></article>`).join('');
+
+// estúdio
+const S={p:'caneca',text:'Café primeiro',font:'bold',col:'#ffffff',ink:'#121212',mascot:'no'};
+const COL={caneca:['#ffffff','#121212','#ef5b0c','#f2d16b','#9fc5e8'],camiseta:['#ffffff','#121212','#ef5b0c','#7d8b6a','#e9dfcc'],ecobag:['#e9dfcc','#ffffff','#121212','#ef5b0c','#7d8b6a']};
+const INK=['#121212','#ffffff','#ef5b0c','#2f5fd0','#c2185b'];
+const seg=(el,opts,key)=>{$(el).innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S[key]===v}">${l}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;if(key==='p'){S.col=COL[S.p][0];colors()}[...$(el).children].forEach(x=>x.setAttribute('aria-pressed',x===b));render(true)}};
+const sw=(el,list,key)=>{$(el).innerHTML=list.map(c=>`<button type="button" data-v="${c}" style="background:${c}" aria-label="Cor ${c}" aria-pressed="${S[key]===c}"></button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...$(el).children].forEach(x=>x.setAttribute('aria-pressed',x===b));render(true)}};
+function colors(){sw('#sC',COL[S.p],'col')}
+seg('#sP',[['caneca','Caneca'],['camiseta','Camiseta'],['ecobag','Ecobag']],'p');
+seg('#sF',[['bold','Bold'],['script','Manuscrita'],['serif','Clássica']],'font');
+seg('#sM',[['no','Sem'],['yes','Com buldogue']],'mascot');
+colors();sw('#sI',INK,'ink');
+function render(pop){$('#prev').innerHTML=DRAW[S.p](S);if(pop&&!RM){const st=$('#stage');st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}}
+$('#txt').oninput=e=>{S.text=e.target.value;render()};
+render();
+const nm={caneca:'Canecas',camiseta:'Camisetas',ecobag:'Ecobags'};
+$('#usar').onclick=()=>{$('#fProd').value=nm[S.p];$('#fMsg').value=`Ideia feita no site: ${nm[S.p].toLowerCase().slice(0,-1)} na cor ${S.col}, texto "${S.text}" (estilo ${({bold:'bold',script:'manuscrita',serif:'clássica'})[S.font]}, cor ${S.ink})${S.mascot==='yes'?', com o buldogue da Rito':''}.`;$('#contato').scrollIntoView();setTimeout(()=>$('#fNome').focus({preventScroll:true}),700)};
+
+// etapas e públicos
+const STEPS=[['Conversa','Você conta a ocasião, a quantidade e o prazo. Se tiver referência, manda junto.'],['Arte','A equipe cria ou adapta a estampa pensando no tamanho e no formato de cada peça.'],['Aprovação','Você recebe o mockup e só seguimos quando estiver do jeito que imaginou.'],['Produção','As peças são personalizadas e conferidas uma a uma.'],['Entrega','Embalado e pronto para presentear, distribuir ou vender.']];
+$('#steps').insertAdjacentHTML('beforeend',STEPS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join(''));
+const WHO=[['Empresas','Kits de boas-vindas, datas comemorativas e brindes para clientes.',['Onboarding','Fim de ano','Uniforme']],['Eventos','Peças que ficam de lembrança depois que a festa acaba.',['Casamento','Formatura','Corrida']],['Presentes','Aquela caneca que só faz sentido para uma pessoa.',['Aniversário','Dia dos pais','Amigo secreto']],['Marcas e criadores','Merch para quem tem público e quer algo à altura.',['Coleção','Loja online','Lançamento']]];
+$('#who').innerHTML=WHO.map(([t,d,tags],i)=>`<article class="rv" style="transition-delay:${i*80}ms"><div><h3>${t}</h3><p style="margin-top:10px">${d}</p></div><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// formulário
+$('#form').onsubmit=e=>{e.preventDefault();if(!$('#fNome').value.trim()){$('#fNome').focus();$('#fNome').style.borderColor='var(--or)';return}
+ const m=`Olá, Rito! Sou ${$('#fNome').value.trim()}.\nProduto: ${$('#fProd').value}\nQuantidade: ${$('#fQtd').value||'a definir'}\nContato: ${$('#fCont').value||'—'}\n\n${$('#fMsg').value}`;
+ $('#outTxt').textContent=m;$('#out').classList.add('show');
+ const wa=$('#wa');if(CONTATO.whatsapp){wa.href=`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(m)}`;wa.style.display='';$('#outNote').textContent=''}else{wa.style.display='none';$('#outNote').textContent='O número de WhatsApp da Rito ainda não foi configurado neste site — copie a mensagem e envie pelo canal de sua preferência.'}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#outTxt').textContent);$('#copy').textContent='Copiada!'}catch(_){$('#copy').textContent='Selecione e copie o texto acima'}};
+
+// rodapé
+const L=[];if(CONTATO.whatsapp)L.push(`<a href="https://wa.me/${CONTATO.whatsapp}">WhatsApp</a>`);if(CONTATO.instagram)L.push(`<a href="https://instagram.com/${CONTATO.instagram}">@${CONTATO.instagram}</a>`);if(CONTATO.email)L.push(`<a href="mailto:${CONTATO.email}">${CONTATO.email}</a>`);
+$('#ftLinks').innerHTML=L.join('')||'<a href="#contato">Fale com a gente</a>';$('#yr').textContent=new Date().getFullYear();
+
+// adesivo 3D
+const stk=$('#sticker');if(!RM&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{const r=stk.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;stk.style.transform=`perspective(900px) rotateY(${x*22}deg) rotateX(${-y*22}deg)`})}
+
+// ===== partículas do hero =====
+const cv=$('#fx'),cx=cv.getContext('2d'),hero=$('#topo');let W,H,DPR,P=[],mx=-9e3,my=-9e3,act=0,run=true;
+const pal=()=>{const ink=getComputedStyle(document.body).color;return['#ef5b0c','#ef5b0c',ink,ink,'#b9b2a6','#f2a36b']};
+let PAL=pal();
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ const n=Math.round(Math.min(520,W*H/2600));while(P.length<n){const a=Math.random()*6.28,d=Math.max(W,H);P.push({hx:Math.random()*W,hy:Math.random()*H,x:W/2+Math.cos(a)*d,y:H/2+Math.sin(a)*d,vx:0,vy:0,s:2+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-.5)*.05,t:Math.random()*3|0,c:Math.random()*PAL.length|0,ph:Math.random()*6.28,o:Math.random()<.5?1:-1})}P.length=n;for(const p of P){if(p.hx>W)p.hx=Math.random()*W;if(p.hy>H)p.hy=Math.random()*H}}
+function shape(p){const s=p.s;cx.beginPath();if(p.t===0){cx.moveTo(0,-s);cx.lineTo(s*.9,s*.7);cx.lineTo(-s*.9,s*.7);cx.closePath();cx.fill()}else if(p.t===1){cx.arc(0,0,s*.55,0,6.28);cx.fill()}else{cx.lineWidth=Math.max(1.2,s*.35);cx.lineCap='round';cx.moveTo(-s,0);cx.quadraticCurveTo(0,-s,s,0);cx.stroke()}}
+let tm=0;
+function frame(){if(!run)return;tm+=.016;cx.clearRect(0,0,W,H);act+=((mx>-1e3?1:0)-act)*.05;
+ for(const p of P){const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
+  let tx=p.hx+Math.sin(tm*.6+p.ph)*18,ty=p.hy+Math.cos(tm*.5+p.ph)*18;
+  p.vx+=(tx-p.x)*.0025;p.vy+=(ty-p.y)*.0025;
+  if(act>.01&&d<260){const f=(1-d/260)*act;p.vx+=dx/d*f*1.1-dy/d*f*1.6*p.o;p.vy+=dy/d*f*1.1+dx/d*f*1.6*p.o;if(d<34){p.vx-=dx/d*1.4;p.vy-=dy/d*1.4}}
+  p.vx*=.92;p.vy*=.92;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr+p.vx*.01;
+  const sp=Math.min(1,Math.hypot(p.vx,p.vy)/6);
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.35+sp*.55;cx.fillStyle=cx.strokeStyle=PAL[p.c];shape(p);cx.restore()}
+ requestAnimationFrame(frame)}
+function burst(x,y){for(const p of P){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<420){const f=(1-d/420)*28;p.vx+=dx/d*f;p.vy+=dy/d*f;p.vr+=(Math.random()-.5)*.3}}}
+size();addEventListener('resize',()=>{size()});
+new MutationObserver(()=>PAL=pal()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>PAL=pal());
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{mx=my=-9e3});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+const vis=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}else if(!v)run=false});vis.observe(hero);
+if(RM){for(const p of P){p.x=p.hx;p.y=p.hy}run=false;tm=0;cx.clearRect(0,0,W,H);for(const p of P){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.4;cx.fillStyle=cx.strokeStyle=PAL[p.c];shape(p);cx.restore()}}else requestAnimationFrame(frame);
+onScroll();
+}
+</script>
+</body>
+</html>
