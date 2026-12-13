@@ -16,8 +16,6 @@
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<div id="intro" aria-hidden="true"><div class="cortina"></div><img class="marca" src="img/rito-mark.webp" alt=""><p class="conta"><b id="introNum">0</b>misturando a tinta</p></div>
-<div class="cur" aria-hidden="true"><span></span></div><div class="cur-dot" aria-hidden="true"></div>
 <div id="bar"></div>
 
 <nav id="nav"><div class="wrap">
@@ -37,22 +35,18 @@
     </div>
     <div class="sticker" id="sticker"><img src="img/rito-mark.webp" alt="Mascote da Rito: buldogue francês sobre a letra R laranja"></div>
   </div>
-  <div class="wrap"><div class="pista" id="pistaTopo"></div></div>
+  <div class="wrap"><div class="pista" id="pistaTopo"><span class="nota-mao">Rito e Sheldon, mascotes da casa ↓</span></div></div>
   <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 </header>
 
 <section id="produtos" data-passagem>
-  <div class="galeria" id="galeria">
-    <div class="galeria__fixa">
-      <div class="wrap galeria__cab"><div><p class="selo">Produtos</p><h2>O que a gente<br>personaliza</h2></div><p>Peça única para presentear ou lote para empresa e evento: a arte é pensada para o objeto, não só colada nele.</p></div>
-      <div class="trilho" id="trilho"></div>
-      <div class="barra-gal"><i id="barraGal"></i></div>
-    </div>
-  </div>
+  <div class="wrap cab revela"><div><p class="selo">Produtos</p><h2>O que a gente<br>personaliza</h2></div><p>Peça única para presentear ou lote para empresa e evento: a arte é pensada para o objeto, não só colada nele.</p></div>
+  <div class="varal" id="varal"><div class="varal__area" id="varalArea"><svg class="varal__fio" id="varalFio" aria-hidden="true"><path d=""/></svg></div></div>
+  <p class="varal__dica"><span class="nota-mao">passa o mouse no varal ✦ ou arrasta pro lado no celular</span></p>
 </section>
 
 <section id="crie" data-passagem><div class="wrap">
-  <div class="cab revela"><div><p class="selo">Crie a sua</p><h2 style="color:#fff">Monte a arte<br>antes de pedir</h2></div><p>Escolha a peça e o lado, adicione texto, sua imagem ou o buldogue da Rito, e arraste para posicionar. A arte final é feita pela equipe da Rito.</p></div>
+  <div class="cab revela"><div><p class="selo">Crie a sua</p><h2 style="color:#fff">Monte a arte<br>antes de pedir</h2><p class="nota-mao" style="color:#ffb38a;margin-top:14px">testa à vontade, é de graça →</p></div><p>Escolha a peça e o lado, adicione texto, sua imagem ou o buldogue da Rito, e arraste para posicionar. A arte final é feita pela equipe da Rito.</p></div>
   <div class="estudio">
     <div class="palco-wrap">
       <div class="abas"><div class="linha" id="abasProd"></div><div class="lados" id="abasLado"></div></div>
@@ -85,7 +79,7 @@
 <section id="manifesto"><div class="wrap"><p id="man"><b>Imaginar<em>.</em></b> <b>Desenhar<em>.</em></b><br><b>Estampar<em>.</em></b> <b>Entregar<em>.</em></b></p></div></section>
 
 <section id="colecao" data-passagem><div class="wrap">
-  <div class="cab revela"><div><p class="selo" style="color:#fff">Coleção da casa</p><h2>Camisetas com<br>a cara da Rito</h2></div><p>Estampas próprias, com frases que a gente queria ver por aí. A primeira leva está saindo do forno.</p></div>
+  <div class="cab revela"><div><p class="selo selo--branco">Coleção da casa</p><h2>Camisetas com<br>a cara da Rito</h2></div><p>Estampas próprias, com frases que a gente queria ver por aí. A primeira leva está saindo do forno.</p></div>
   <div class="vitrine" id="vitrine"></div>
 </div></section>
 
@@ -100,7 +94,7 @@
 </div></section>
 
 <section id="contato" data-passagem><div class="wrap">
-  <div class="cab revela"><p class="selo">Contato</p><h2>Bora tirar sua<br>ideia do papel?</h2></div>
+  <div class="cab revela"><div class="vigia" id="ritoVigia"></div><p class="selo">Contato</p><h2>Bora tirar sua<br>ideia do papel?</h2><p class="nota-mao" style="margin-top:12px">o Rito tá de olho no seu pedido</p></div>
   <form id="form" class="revela" novalidate>
     <input id="fNome" placeholder="Seu nome" required aria-label="Seu nome">
     <input id="fCont" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail">
@@ -113,7 +107,7 @@
 </div></section>
 
 <footer><div class="wrap">
-  <div class="ft"><img src="img/rito-mark.webp" alt="Rito Estúdio Criativo"><div><div class="links" id="ftLinks"></div><p style="margin-top:10px">Rito Estúdio Criativo · <span id="yr"></span> · Rito e Sheldon, mascotes da casa</p></div></div>
+  <div class="ft"><img src="img/rito-mark.webp" alt="Rito Estúdio Criativo"><div><div class="links" id="ftLinks"></div><p style="margin-top:10px">Rito Estúdio Criativo · <span id="yr"></span> · Rito e Sheldon, mascotes da casa (não acorda o Sheldon)</p></div></div>
   <div class="chao"><div class="big" aria-hidden="true">RITO</div><div id="petsRodape"></div></div>
 </div></footer>
 

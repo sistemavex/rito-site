@@ -11,35 +11,27 @@
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINO = matchMedia("(pointer:fine)").matches;
 
-  /* ---------- intro (uma vez por visita) ---------- */
-  var intro = $("#intro"), visto = false;
-  try { visto = sessionStorage.getItem("rito-intro") === "1"; } catch (e) {}
-  function liberar() { document.documentElement.classList.add("pronto"); }
-  if (RM || visto) { intro.remove(); liberar(); }
-  else {
-    try { sessionStorage.setItem("rito-intro", "1"); } catch (e) {}
-    var n = 0, num = $("#introNum");
-    var t = setInterval(function () {
-      n = Math.min(100, n + 4 + Math.round(Math.random() * 9)); num.textContent = n;
-      if (n >= 100) {
-        clearInterval(t);
-        setTimeout(function () { intro.classList.add("sai"); liberar(); setTimeout(function () { intro.remove(); }, 1000); }, 220);
-      }
-    }, 55);
-    intro.addEventListener("click", function () { n = 99; });
-  }
+  /* ---------- entrada: as palavras do título "colam" na tela ---------- */
+  requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add("pronto"); }, 120); });
 
-  /* ---------- cursor ---------- */
+  /* ---------- rastro de patinhas no lugar do cursor ---------- */
   if (FINO && !RM) {
-    var cur = $(".cur"), dot = $(".cur-dot"), lab = cur.querySelector("span"), mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)"; });
-    (function seg() { cx += (mx - cx) * 0.18; cy += (my - cy) * 0.18; cur.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)"; requestAnimationFrame(seg); })();
-    document.addEventListener("pointerover", function (e) {
-      var a = e.target.closest("[data-cursor],.prod,.pet");
-      if (a) { cur.classList.add("grande"); lab.textContent = a.dataset.cursor || (a.classList.contains("pet") ? "Oi!" : "Criar"); }
-      else cur.classList.remove("grande");
-    });
-  } else { var c1 = $(".cur"), c2 = $(".cur-dot"); if (c1) c1.remove(); if (c2) c2.remove(); }
+    var PATA = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.6"/><ellipse cx="5.8" cy="9.2" rx="2.1" ry="2.7"/><ellipse cx="9.9" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="14.1" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="18.2" cy="9.2" rx="2.1" ry="2.7"/></svg>';
+    var lx = null, ly = 0, lado = 1;
+    addEventListener("pointermove", function (e) {
+      if (e.target.closest && e.target.closest("#palco,input,textarea,select,#varal,.pet")) { lx = null; return; }
+      if (lx === null) { lx = e.clientX; ly = e.clientY; return; }
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      if (Math.hypot(dx, dy) < 40) return;
+      var ang = Math.atan2(dy, dx); lado = -lado;
+      var p = document.createElement("span");
+      p.className = "pata"; p.innerHTML = PATA;
+      p.style.transform = "translate(" + (e.clientX - Math.sin(ang) * 8 * lado - 9) + "px," + (e.clientY + Math.cos(ang) * 8 * lado - 9) + "px) rotate(" + (ang * 180 / Math.PI + 90) + "deg)";
+      document.body.appendChild(p);
+      setTimeout(function () { p.remove(); }, 1200);
+      lx = e.clientX; ly = e.clientY;
+    }, { passive: true });
+  }
 
   /* ---------- faixa que corre ---------- */
   var palavras = ["Canecas", "Camisetas", "Ecobags", "Kits corporativos", "Brindes de evento", "Presentes", "Merch de marca"];
@@ -53,23 +45,68 @@
     setInterval(function () { var p = s[k]; p.className = "off"; setTimeout(function () { p.className = ""; }, 600); k = (k + 1) % s.length; s[k].className = "on"; }, 2400);
   })();
 
-  /* ---------- produtos: galeria lateral ---------- */
-  var P = window.RITO_PRODUTOS, svg = window.RITO_svgProduto;
+  /* ---------- produtos pendurados no varal ---------- */
+  var svg = window.RITO_svgProduto;
   var IMG = '<image href="img/rito-mark.webp" x="6" y="10" width="88" height="80" preserveAspectRatio="xMidYMid meet"/>';
-  var CARDS = [
-    ["camiseta", "frente", "#1b1b1d", "Camisetas", "Uniformes", "Para equipe, evento, família ou coleção própria. Frente e costas."],
-    ["caneca", "frente", "#fdfdfd", "Canecas", "Presentes", "Nome, foto, frase ou logo, dos dois lados da caneca."],
-    ["ecobag", "frente", "#e9dfcc", "Ecobags", "Eventos", "Sacolas de algodão que viram vitrine da sua marca."]
+  var kit = '<svg viewBox="30 92 240 176" aria-hidden="true"><ellipse cx="150" cy="266" rx="110" ry="10" fill="#000" opacity=".12"/><path d="M50 130h200v118q0 10-10 10H60q-10 0-10-10z" fill="#c9a77c"/><path d="M40 108h220v28H40z" fill="#d8b98f"/><path d="M138 108h24v150h-24z" fill="#ef5b0c"/><circle cx="150" cy="104" r="16" fill="none" stroke="#ef5b0c" stroke-width="8"/><rect x="72" y="158" width="58" height="72" rx="6" fill="#fff" opacity=".92"/><image href="img/rito-mark.webp" x="75" y="168" width="52" height="46"/></svg>';
+  function corta(str, vb) { return str.replace('viewBox="0 0 600 600"', 'viewBox="' + vb + '"'); }
+  var VARAL = [
+    { x: 0.12, w: 250, arte: corta(svg("camiseta", "frente", "#1b1b1d", IMG), "60 76 480 490"), t: "Camisetas", s: "frente e costas" },
+    { x: 0.31, w: 200, arte: corta(svg("caneca", "frente", "#fdfdfd", IMG), "150 140 370 360"), t: "Canecas", s: "dos dois lados" },
+    { x: 0.5, w: 230, arte: corta(svg("ecobag", "frente", "#e9dfcc", IMG), "120 52 360 524"), t: "Ecobags", s: "levam sua marca" },
+    { x: 0.69, w: 200, arte: kit, t: "Kits e brindes", s: "para empresas" },
+    { x: 0.87, w: 190, ideia: true }
   ];
-  var kit = '<svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="266" rx="110" ry="10" fill="#000" opacity=".12"/><path d="M50 130h200v118q0 10-10 10H60q-10 0-10-10z" fill="#c9a77c"/><path d="M40 108h220v28H40z" fill="#d8b98f"/><path d="M138 108h24v150h-24z" fill="#ef5b0c"/><circle cx="150" cy="104" r="16" fill="none" stroke="#ef5b0c" stroke-width="8"/><rect x="72" y="158" width="58" height="72" rx="6" fill="#fff" opacity=".92"/><image href="img/rito-mark.webp" x="75" y="168" width="52" height="46"/></svg>';
-  $("#trilho").innerHTML = CARDS.map(function (c) {
-    return '<article class="prod"><span class="pill">' + c[4] + '</span><div class="arte"><span class="blob"></span>' + svg(c[0], c[1], c[2], IMG) + "</div><h3>" + c[3] + "</h3><p>" + c[5] + "</p></article>";
-  }).join("") +
-    '<article class="prod"><span class="pill">Empresas</span><div class="arte"><span class="blob"></span>' + kit + "</div><h3>Kits e brindes</h3><p>Combinações para boas-vindas, datas comemorativas e clientes.</p></article>" +
-    '<article class="prod prod--fim"><h3>Tem uma ideia?<br>Monte ela aqui.</h3><a class="btn btn--laranja" href="#crie" data-cursor="Criar">Abrir o estúdio</a></article>';
-
-  var gal = $("#galeria"), trilho = $("#trilho"), barraGal = $("#barraGal");
-  var lateral = function () { return !RM && innerWidth > 820; };
+  var area = $("#varalArea"), fio = $("#varalFio path"), PECAS = [];
+  VARAL.forEach(function (v) {
+    var el = document.createElement("div");
+    el.className = "peca" + (v.ideia ? " peca--ideia" : "");
+    el.style.width = v.w + "px";
+    el.innerHTML = '<span class="pregador"></span>' + (v.ideia
+      ? '<a class="peca__arte" href="#crie">sua ideia<em>aqui</em><small style="font-size:20px;margin-top:10px;display:block">→ abrir o estúdio</small></a>'
+      : '<div class="peca__arte">' + v.arte + '</div><div class="etiqueta"><b>' + v.t + "</b><span>" + v.s + "</span></div>");
+    area.appendChild(el);
+    PECAS.push({ el: el, v: v, a: (Math.random() - 0.5) * 6, vel: 0, cx: 0, top: 0 });
+  });
+  var AW = 0;
+  function fioY(x) { var t = x / AW; return 24 + 280 * t * (1 - t) * 0.5; }
+  function montarVaral() {
+    AW = area.clientWidth;
+    fio.setAttribute("d", "M0 24 Q" + AW / 2 + " " + (24 + 140 * 1) + " " + AW + " 24");
+    PECAS.forEach(function (p) {
+      p.cx = p.v.x * AW; p.top = fioY(p.cx) - 4;
+      p.el.style.left = (p.cx - p.v.w / 2) + "px"; p.el.style.top = p.top + "px";
+    });
+  }
+  montarVaral(); addEventListener("resize", montarVaral);
+  var varalVisivel = false, mxAnt = null;
+  function balancar() {
+    if (!varalVisivel) return;
+    var t = performance.now() / 1000;
+    PECAS.forEach(function (p, i) {
+      p.vel += -p.a * 0.035 - p.vel * 0.05 + Math.sin(t * 1.3 + i * 1.7) * 0.012;
+      p.a = Math.max(-28, Math.min(28, p.a + p.vel));
+      p.el.style.transform = "rotate(" + p.a.toFixed(2) + "deg)";
+    });
+    requestAnimationFrame(balancar);
+  }
+  if (!RM) {
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !varalVisivel) { varalVisivel = true; requestAnimationFrame(balancar); } else if (!v) varalVisivel = false; }).observe(area);
+    area.addEventListener("pointermove", function (e) {
+      var r = area.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (mxAnt !== null) {
+        var vx = x - mxAnt;
+        PECAS.forEach(function (p) {
+          var d = Math.abs(x - p.cx);
+          if (d < p.v.w * 0.75 && y > p.top && y < p.top + 420) p.vel += vx * 0.05 * (1 - d / (p.v.w * 0.75));
+        });
+      }
+      mxAnt = x;
+    });
+    area.addEventListener("pointerleave", function () { mxAnt = null; });
+    var yAnt = scrollY;
+    addEventListener("scroll", function () { var d = scrollY - yAnt; yAnt = scrollY; if (varalVisivel) PECAS.forEach(function (p, i) { p.vel += d * 0.006 * (i % 2 ? 1 : -1); }); }, { passive: true });
+  }
 
   /* ---------- coleção (em breve) ---------- */
   $("#vitrine").innerHTML = ["Frase nº 1", "Frase nº 2", "Frase nº 3", "Frase nº 4"].map(function (t) {
@@ -88,12 +125,6 @@
     var h = document.documentElement, y = h.scrollTop, max = h.scrollHeight - innerHeight;
     $("#bar").style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
     var nav = $("#nav"); nav.classList.toggle("solid", y > 30); nav.classList.toggle("some", y > ultimoY && y > 600); ultimoY = y;
-    if (lateral()) {
-      var r = gal.getBoundingClientRect(), total = gal.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
-      var dist = trilho.scrollWidth - innerWidth;
-      trilho.style.transform = "translateX(" + (-p * Math.max(0, dist)) + "px)";
-      barraGal.style.transform = "scaleX(" + p + ")";
-    } else trilho.style.transform = "";
     var m = $("#man").getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight * 0.85 - m.top) / (m.height + innerHeight * 0.35)));
     man.forEach(function (b, i) { b.classList.toggle("lit", t > i / man.length); });
     var st = $("#steps").getBoundingClientRect(), f = Math.min(1, Math.max(0, (innerHeight * 0.6 - st.top) / st.height));
