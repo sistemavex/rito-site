@@ -1,9 +1,10 @@
 # Rito Estúdio Criativo — site
 
-Site institucional (página única) da Rito Estúdio Criativo: canecas, camisetas, ecobags e kits personalizados.
-Endereço: https://ritostudio.shop
+Site da Rito Estúdio Criativo (canecas, camisetas, ecobags e kits personalizados): https://ritostudio.shop
 
-- `index.html` — página completa (HTML, CSS e JS num arquivo só)
-- `rito-mark.webp` — logo/mascote
-
-Contatos (WhatsApp, Instagram, e-mail): preencher o objeto `CONTATO` no início do `<script>` do `index.html`.
+- `index.html` — estrutura da página
+- `css/rito.css` — visual
+- `js/rito.js` — animações gerais, formulário e **contatos** (objeto `CONTATO` no topo)
+- `js/estudio.js` — o simulador "Crie a sua" (produtos, frente/costas, arrastar, prévia em PNG)
+- `js/pets.js` — Rito e Sheldon, os mascotes animados
+- `img/rito-mark.webp` — logo/mascote
