@@ -13,7 +13,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
 .selo{display:inline-block;background:var(--or);color:#fff;font-size:14px;font-weight:800;padding:7px 16px;border-radius:99px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
 .selo--branco{background:#fff;color:var(--or)}
-.nota-mao{font:700 clamp(20px,2vw,26px)/1.1 "Caveat",cursive;color:var(--or);transform:rotate(-4deg);display:inline-block;max-width:92%}
+.nota-mao{font:700 clamp(22px,2vw,26px)/1.1 "Caveat",cursive;color:#c2410c;transform:rotate(-4deg);display:inline-block;max-width:92%}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 26px;border-radius:16px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--or);transition:transform .18s,box-shadow .18s,background .2s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--or)}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--or)}
@@ -189,7 +189,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .alca{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--or);border:3px solid #fff;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.3);touch-action:none}
 .alca--tam{cursor:nwse-resize}.alca--gira{cursor:grab}
 .alca--gira::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:18px;background:var(--or);transform:translateX(-50%)}
-.palco__info{position:absolute;left:14px;bottom:12px;z-index:6;font-size:13px;color:#7c776f;pointer-events:none}
+.palco__info{position:absolute;left:14px;bottom:12px;z-index:6;font-size:13px;color:#5f5a52;pointer-events:none}
 .palco__vazio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:14px;font-weight:700;color:#a39d93;text-align:center;pointer-events:none}
 .painel{display:grid;gap:22px}
 .bloco{background:#1d1b19;border-radius:22px;padding:18px}
@@ -226,7 +226,7 @@ select.campo{appearance:none;background-image:linear-gradient(45deg,transparent 
 /* ---------- loja ---------- */
 #loja{background:var(--or);color:#fff;padding:clamp(80px,10vw,130px) 0}
 #loja .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-#loja .cab p{max-width:32em;color:#ffe3d3}
+#loja .cab p{max-width:32em;color:var(--ink);font-weight:500}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .filtros button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800;cursor:pointer}
 .filtros button[aria-pressed=true]{background:#fff;color:var(--or)}
@@ -365,5 +365,9 @@ footer{background:#111;color:#f3efe8;padding:70px 0 0;overflow:hidden}
 .chao{position:relative;margin-top:clamp(90px,12vw,150px)}
 .big{font:900 clamp(96px,25vw,380px)/.78 var(--fun);font-stretch:125%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #3a3631;white-space:nowrap;user-select:none;transition:color .6s;text-align:center}
 .big:hover{color:var(--or);-webkit-text-stroke-color:var(--or)}
+
+/* selos sempre legíveis (os parágrafos das seções não podem pintar o texto deles) */
+p.selo.selo{color:var(--ink)!important;max-width:none}
+p.selo.selo--branco{color:var(--ink)!important}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .revela:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}.hero h1 .l>span{transform:none;opacity:1}#manifesto b{opacity:1;transform:rotate(var(--r,-3deg))}.pata{display:none}}
