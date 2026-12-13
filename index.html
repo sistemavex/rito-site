@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rito Estúdio Criativo</title>
-<meta name="description" content="Rito Estúdio Criativo: canecas, camisetas, ecobags e kits personalizados. Monte sua arte no site, com frente e costas, e peça seu orçamento.">
+<meta name="description" content="Rito Estúdio Criativo: loja de camisetas com frases e o buldogue Rito, além de canecas, camisetas, ecobags e kits personalizados. Monte sua arte no site e peça pelo WhatsApp.">
 <meta property="og:title" content="Rito Estúdio Criativo">
 <meta property="og:description" content="Canecas, camisetas, ecobags e kits personalizados. Monte sua arte direto no site.">
 <meta property="og:image" content="https://ritostudio.shop/img/rito-mark.webp">
@@ -20,8 +20,8 @@
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#topo"><img src="img/rito-mark.webp" alt="">RITO</a>
-  <ul><li><a href="#produtos">Produtos</a></li><li><a href="#crie">Crie a sua</a></li><li><a href="#colecao">Coleção</a></li><li><a href="#como">Como funciona</a></li><li><a href="#contato">Contato</a></li></ul>
-  <a class="btn btn--peq" href="#contato" data-cursor="Bora">Orçamento</a>
+  <ul><li><a href="#produtos">Produtos</a></li><li><a href="#crie">Crie a sua</a></li><li><a href="#loja">Loja</a></li><li><a href="#como">Como funciona</a></li><li><a href="#contato">Contato</a></li></ul>
+  <div class="nav__dir"><button type="button" class="btn-sacola" data-sacola aria-label="Abrir a sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="sacola-n" hidden>0</b></button><a class="btn btn--peq" href="#contato">Orçamento</a></div>
 </div></nav>
 
 <header id="topo">
@@ -78,9 +78,11 @@
 
 <section id="manifesto"><div class="wrap"><p id="man"><b>Imaginar<em>.</em></b> <b>Desenhar<em>.</em></b><br><b>Estampar<em>.</em></b> <b>Entregar<em>.</em></b></p></div></section>
 
-<section id="colecao" data-passagem><div class="wrap">
-  <div class="cab revela"><div><p class="selo selo--branco">Coleção da casa</p><h2>Camisetas com<br>a cara da Rito</h2></div><p>Estampas próprias, com frases que a gente queria ver por aí. A primeira leva está saindo do forno.</p></div>
+<section id="loja" data-passagem><div class="wrap">
+  <div class="cab revela"><div><p class="selo selo--branco">Loja da casa</p><h2>Camisetas com<br>a cara da Rito</h2></div><p>Estampas próprias, com frases que a gente queria ver por aí. Escolha, coloque na sacola e feche o pedido pelo WhatsApp.</p></div>
+  <div class="filtros" id="filtrosLoja" role="group" aria-label="Filtrar por cor"></div>
   <div class="vitrine" id="vitrine"></div>
+  <p class="loja__rodape"><span class="nota-mao" style="color:#fff">toca na camiseta pra ver as costas e escolher o tamanho</span></p>
 </div></section>
 
 <section id="como" data-passagem><div class="wrap how">
@@ -111,8 +113,33 @@
   <div class="chao"><div class="big" aria-hidden="true">RITO</div><div id="petsRodape"></div></div>
 </div></footer>
 
+<div class="peca-modal" id="peca" role="dialog" aria-modal="true" aria-labelledby="pecaTitulo" hidden>
+  <div class="peca-modal__caixa"><button type="button" class="fechar" id="pecaFechar" aria-label="Fechar">×</button><div class="peca-modal__corpo" id="pecaCorpo"></div></div>
+</div>
+
+<div class="sacola" id="sacola" role="dialog" aria-modal="true" aria-label="Sua sacola" hidden>
+  <aside class="sacola__painel">
+    <div class="sacola__cab"><h2>Sua sacola</h2><button type="button" class="fechar" id="sacolaFechar" aria-label="Fechar">×</button></div>
+    <div class="sacola__itens" id="sacolaItens"></div>
+    <form class="sacola__fim" id="sacolaFim" novalidate>
+      <div class="sacola__total"><span>Total</span><b id="sacolaTotal"></b></div>
+      <label class="lb2" for="sNome">Seu nome</label><input id="sNome" autocomplete="name" required>
+      <label class="lb2" for="sCidade">Cidade / bairro</label><input id="sCidade" autocomplete="address-level2">
+      <label class="lb2" for="sEnt">Entrega</label><select id="sEnt"></select>
+      <label class="lb2" for="sPag">Pagamento</label><select id="sPag"></select>
+      <label class="lb2" for="sObs">Observação (opcional)</label><input id="sObs">
+      <button class="btn btn--laranja" type="submit">Finalizar pedido no WhatsApp</button>
+      <p class="sacola__nota">O pedido vai pronto para o WhatsApp da Rito. Lá a gente confirma estoque, valor, frete e pagamento.</p>
+      <div id="sacolaPos" hidden><p class="sacola__nota">Já mandou o pedido no WhatsApp?</p><button type="button" class="btn btn--clara btn--peq" id="limparSacola">Sim, esvaziar a sacola</button></div>
+    </form>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
 <script src="js/pets.js"></script>
 <script src="js/estudio.js"></script>
+<script src="js/loja-config.js"></script>
+<script src="js/loja.js"></script>
 <script src="js/rito.js"></script>
 </body>
 </html>

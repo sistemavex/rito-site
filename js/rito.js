@@ -108,11 +108,6 @@
     addEventListener("scroll", function () { var d = scrollY - yAnt; yAnt = scrollY; if (varalVisivel) PECAS.forEach(function (p, i) { p.vel += d * 0.006 * (i % 2 ? 1 : -1); }); }, { passive: true });
   }
 
-  /* ---------- coleção (em breve) ---------- */
-  $("#vitrine").innerHTML = ["Frase nº 1", "Frase nº 2", "Frase nº 3", "Frase nº 4"].map(function (t) {
-    return '<div class="vaga revela">' + t + "<small>em breve</small></div>";
-  }).join("");
-
   /* ---------- etapas e públicos ---------- */
   var ETAPAS = [["Conversa", "Você conta a ocasião, a quantidade e o prazo. Se tiver referência, manda junto."], ["Arte", "A equipe cria ou adapta a estampa pensando no tamanho e no formato de cada peça."], ["Aprovação", "Você recebe o mockup e só seguimos quando estiver do jeito que imaginou."], ["Produção", "As peças são personalizadas e conferidas uma a uma."], ["Entrega", "Embalado e pronto para presentear, distribuir ou vender."]];
   $("#steps").insertAdjacentHTML("beforeend", ETAPAS.map(function (e) { return "<li><h3>" + e[0] + "</h3><p>" + e[1] + "</p></li>"; }).join(""));
