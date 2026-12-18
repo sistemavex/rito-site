@@ -54,11 +54,19 @@
     montar(dupla, false);
     alvo.appendChild(dupla);
     if (RM) return;
+    // O sentido sai do relógio da própria animação (ida nas voltas pares,
+    // volta nas ímpares). Antes dependia do evento de fim de volta, que o
+    // navegador pula quando a aba fica em segundo plano: aí eles corriam de costas.
     var volta = false;
-    dupla.addEventListener("animationiteration", function (e) {
-      if (e.target !== dupla) return;
-      volta = !volta; montar(dupla, volta);
-    });
+    function confere() {
+      var an = dupla.getAnimations ? dupla.getAnimations().filter(function (a) { return a.animationName === "corre"; })[0] : null;
+      if (!an || an.currentTime == null) return;
+      var dur = an.effect.getTiming().duration;
+      var agora = Math.floor(an.currentTime / dur) % 2 === 1;
+      if (agora !== volta) { volta = agora; montar(dupla, volta); }
+    }
+    setInterval(confere, 100);
+    document.addEventListener("visibilitychange", confere);
     setInterval(function () {
       if (document.hidden) return;
       var f = dupla.querySelector(".fujao"), c = dupla.querySelector(".cacador");
